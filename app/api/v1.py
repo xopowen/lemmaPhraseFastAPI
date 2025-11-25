@@ -21,7 +21,7 @@ def get_lemma_prase(data:InputObject) ->JSONResponse:
     :return:
     """
 
-    if len(data.list)>= settings.MASK_LEN_LIST_PHRASE:
+    if len(data.list) > settings.MASK_LEN_LIST_PHRASE:
         return JSONResponse(status_code=200, content="too long")
     lemmatizer = LemmaPhrase() # сингелтон класс. инииализируется тут та как Экземпляры класса MorphAnalyzer обычно занимают порядка 15Мб. предпологается что они будут использоватся только пока есть запросы
     for data_item in data.list:
